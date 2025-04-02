@@ -195,50 +195,6 @@ public class Server
 
 			{ (int)PacketTypes.position, ServerHandle.PositionPacket },
 			{ (int)PacketTypes.rotation, ServerHandle.RotationPacket },
-			{ (int)PacketTypes.sceneChange, ServerHandle.SceneChangePacket },
-
-			{ (int)PacketTypes.item, ServerHandle.ItemPacket },
-			{ (int)PacketTypes.groupItem, ServerHandle.GroupItemPacket },
-
-			{ (int)PacketTypes.stat, ServerHandle.StatPacket },
-			{ (int)PacketTypes.exp, ServerHandle.ExpPacket },
-			{ (int)PacketTypes.point, ServerHandle.PointPacket },
-			{ (int)PacketTypes.skillChange, ServerHandle.SkillChangePacket },
-			{ (int)PacketTypes.garageUpgrade, ServerHandle.GarageUpgradePacket },
-			{ (int)PacketTypes.resync, ServerHandle.ResyncPacket },
-
-			{ (int)PacketTypes.lifter, ServerHandle.LifterPacket },
-			{ (int)PacketTypes.setSpringClamp, ServerHandle.SetSpringClampPacket },
-			{ (int)PacketTypes.clearSpringClamp, ServerHandle.SpringClampClearPacket },
-			{ (int)PacketTypes.setTireChanger, ServerHandle.SetTireChangerPacket },
-			{ (int)PacketTypes.clearTireChanger, ServerHandle.ClearTireChangerPacket },
-			{ (int)PacketTypes.wheelBalance, ServerHandle.WheelBalancePacket },
-			{ (int)PacketTypes.toolMove, ServerHandle.ToolsMovePacket },
-			{ (int)PacketTypes.oilBinUse, ServerHandle.OilBin },
-			{ (int)PacketTypes.engineCrane, ServerHandle.EngineCraneHandlePacket },
-			{ (int)PacketTypes.engineStandSetGroup, ServerHandle.EngineStandSetGroupPacket },
-			{ (int)PacketTypes.engineStandTakeOff, ServerHandle.EngineStandTakeOffPacket },
-			{ (int)PacketTypes.engineStandAngle, ServerHandle.EngineStandAnglePacket },
-			{ (int)PacketTypes.carWash, ServerHandle.CarWashPacket },
-			{ (int)PacketTypes.useWelder, ServerHandle.WelderPacket },
-			{ (int)PacketTypes.carPaint, ServerHandle.CarPaintPacket },
-			{ (int)PacketTypes.repairPart, ServerHandle.RepairPartPacket },
-
-			{ (int)PacketTypes.parkAdd, ServerHandle.AddCarToParkPacket },
-			{ (int)PacketTypes.parkRemove, ServerHandle.RemoveCarFromParkPacket },
-			{ (int)PacketTypes.loadJobCar, ServerHandle.LoadJobCarPacket },
-			{ (int)PacketTypes.loadCar, ServerHandle.LoadCarPacket },
-			{ (int)PacketTypes.bodyPart, ServerHandle.BodyPartPacket },
-			{ (int)PacketTypes.partScript, ServerHandle.PartScriptPacket },
-			{ (int)PacketTypes.carFluid, ServerHandle.CarFluidPacket },
-
-			{ (int)PacketTypes.deleteCar, ServerHandle.DeleteCarPacket },
-			{ (int)PacketTypes.carPosition, ServerHandle.CarPositionPacket },
-
-			{ (int)PacketTypes.newJob, ServerHandle.JobPacket },
-			{ (int)PacketTypes.jobAction, ServerHandle.JobActionPacket },
-			{ (int)PacketTypes.selectedJob, ServerHandle.SelectedJobPacket },
-			{ (int)PacketTypes.endJob, ServerHandle.EndJobPacket }
 		};
 	}
 }

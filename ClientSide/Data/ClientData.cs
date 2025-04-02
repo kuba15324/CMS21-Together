@@ -1,8 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using CMS21Together.ClientSide.Data.Garage.Campaign;
-using CMS21Together.ClientSide.Data.Garage.Car;
-using CMS21Together.ClientSide.Data.Garage.Tools;
 using CMS21Together.ClientSide.Data.Handle;
 using CMS21Together.ClientSide.Data.Player;
 using CMS21Together.Shared;
@@ -34,15 +31,7 @@ public class ClientData
 		GameReady = false;
 		initRoutine = false;
 		GameData.Instance = null;
-
-		Player.Inventory.Reset();
-		CarSpawnHooks.Reset();
-		JobManager.Reset();
-		Stats.Reset();
-		GarageUpgradeHooks.Reset();
-		Garage.Tools.ToolsMoveManager.Reset();
-		Garage.Tools.CarWashLogic.Reset();
-		CarPaintLogic.Reset();
+		
 		engineStand = new(null);
 		engineStand2 = new(null);
 		garageUpgrades = new Dictionary<string, GarageUpgrade>();
@@ -70,8 +59,6 @@ public class ClientData
 		yield return new WaitForEndOfFrame();
 		yield return new WaitForEndOfFrame();
 		GameData.Instance = new GameData();
-		MelonCoroutines.Start(Stats.SendInitialStats());
-		MelonCoroutines.Start(GarageUpgradeHooks.SendInitial());
 
 		yield return new WaitForSeconds(2);
 		yield return new WaitForEndOfFrame();
@@ -176,7 +163,5 @@ public class ClientData
 			yield return new WaitForSeconds(0.25f);
 		while (!GameData.isReady)
 			yield return new WaitForSeconds(0.5f);
-		
-		ClientSend.ResyncEngineStandPacket(true);
 	}
 }

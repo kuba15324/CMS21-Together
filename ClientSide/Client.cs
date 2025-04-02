@@ -86,45 +86,6 @@ public class Client
 			{ (int)PacketTypes.spawn, ClientHandle.SpawnPacket },
 			{ (int)PacketTypes.position, ClientHandle.PositionPacket },
 			{ (int)PacketTypes.rotation, ClientHandle.RotationPacket },
-			{ (int)PacketTypes.sceneChange, ClientHandle.SceneChangePacket },
-
-			{ (int)PacketTypes.item, ClientHandle.ItemPacket },
-			{ (int)PacketTypes.groupItem, ClientHandle.GroupItemPacket },
-
-			{ (int)PacketTypes.stat, ClientHandle.StatPacket },
-
-			{ (int)PacketTypes.lifter, ClientHandle.LifterPacket },
-			{ (int)PacketTypes.setSpringClamp, ClientHandle.SetSpringClampPacket },
-			{ (int)PacketTypes.clearSpringClamp, ClientHandle.SpringClampClearPacket },
-			{ (int)PacketTypes.setTireChanger, ClientHandle.SetTireChangerPacket },
-			{ (int)PacketTypes.clearTireChanger, ClientHandle.ClearTireChangerPacket },
-			{ (int)PacketTypes.wheelBalance, ClientHandle.WheelBalancePacket },
-			{ (int)PacketTypes.oilBinUse, ClientHandle.OilBinPacket },
-			{ (int)PacketTypes.toolMove, ClientHandle.ToolsMovePacket },
-			{ (int)PacketTypes.engineCrane, ClientHandle.EngineCraneHandlePacket },
-			{ (int)PacketTypes.engineStandSetGroup, ClientHandle.EngineSetGroupPacket },
-			{ (int)PacketTypes.engineStandTakeOff, ClientHandle.EngineTakeOffPacket },
-			{ (int)PacketTypes.engineStandAngle, ClientHandle.EngineStandAnglePacket },
-			{ (int)PacketTypes.repairPart, ClientHandle.RepairPartPacket },
-			{ (int)PacketTypes.carFluid, ClientHandle.CarFluidPacket },
-			{ (int)PacketTypes.carWash, ClientHandle.CarWashPacket },
-			{ (int)PacketTypes.useWelder, ClientHandle.WelderPacket },
-			{ (int)PacketTypes.carPaint, ClientHandle.CarPaintPacket },
-
-			{ (int)PacketTypes.parkAdd, ClientHandle.AddCarToParkPacket },
-			{ (int)PacketTypes.parkRemove, ClientHandle.RemoveCarFromParkPacket },
-			{ (int)PacketTypes.loadCar, ClientHandle.LoadCarPacket },
-			{ (int)PacketTypes.bodyPart, ClientHandle.BodyPartPacket },
-			{ (int)PacketTypes.partScript, ClientHandle.PartScriptPacket },
-
-			{ (int)PacketTypes.deleteCar, ClientHandle.DeleteCarPacket },
-			{ (int)PacketTypes.carPosition, ClientHandle.CarPositionPacket },
-
-			{ (int)PacketTypes.garageUpgrade, ClientHandle.GarageUpgradePacket },
-			{ (int)PacketTypes.newJob, ClientHandle.JobPacket },
-			{ (int)PacketTypes.jobAction, ClientHandle.JobActionPacket },
-			{ (int)PacketTypes.selectedJob, ClientHandle.SelectedJobPacket },
-			{ (int)PacketTypes.endJob, ClientHandle.EndJobPacket }
 		};
 	}
 

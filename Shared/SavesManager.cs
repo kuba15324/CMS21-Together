@@ -112,7 +112,7 @@ public static class SavesManager
 	}
 
 
-	public static void LoadSave(ModSaveData saveData, List<ModNewCarData> carOnPark=null, bool clientSave = false)
+	public static void LoadSave(ModSaveData saveData/*, List<ModNewCarData> carOnPark=null*/, bool clientSave = false)
 	{
 		var gameManager = Singleton<GameManager>.Instance;
 		int index;
@@ -192,7 +192,7 @@ public static class SavesManager
 			gameManager.ProfileManager.Load();
 			
 			currentSave = gameManager.ProfileManager.GetSelectedProfileData();
-			if (carOnPark != null)
+			/*if (carOnPark != null)
 			{
 				currentSave.carsOnParking = new Il2CppReferenceArray<NewCarData>(carOnPark.Count);
 				for (int i = 0; i < carOnPark.Count; i++)
@@ -200,7 +200,7 @@ public static class SavesManager
 					var car = carOnPark[i];
 					currentSave.carsOnParking[i] = car.ToGame();
 				}
-			}
+			}*/
 
 			MelonLogger.Msg("-------------------Save Info---------------------");
 			MelonLogger.Msg("Selected Profile Name : " + gameManager.ProfileManager.GetSelectedProfileName());

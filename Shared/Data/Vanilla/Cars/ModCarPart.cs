@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using CMS21Together.ClientSide.Data;
-using CMS21Together.ClientSide.Data.Garage.Car;
 
 namespace CMS21Together.Shared.Data.Vanilla.Cars;
 
@@ -66,8 +65,7 @@ public class ModCarPart
 		foreach (var attachedPart in _part.ConnectedParts)
 		{
 			var part = GameData.Instance.carLoaders[carLoaderID].GetCarPart(attachedPart);
-			PartUpdateHooks.FindBodyPartInDictionary(ClientData.Instance.loadedCars[carLoaderID], attachedPart, out var key);
-			connectedParts.Add(new ModCarPart(part, key, carLoaderID));
+			//TODO:Rework this!!
 		}
 
 		quality = _part.Quality;

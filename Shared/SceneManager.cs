@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using CMS21Together.ClientSide;
 using CMS21Together.ClientSide.Data;
-using CMS21Together.ClientSide.Data.Garage;
 using CMS21Together.ServerSide;
 using CMS21Together.Shared.Data;
 using HarmonyLib;
@@ -31,8 +29,7 @@ public static class SceneManager
 		}
 		else if (newSceneName == "garage" || newSceneName == "Christmas")
 		{
-			if (ClientData.GameReady)
-				MelonCoroutines.Start(GarageResync.ResyncGarage());
+			
 		}
 		else
 		{

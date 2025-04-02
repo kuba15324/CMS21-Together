@@ -168,12 +168,12 @@ public static class UI_Lobby
 	{
 		SavesManager.StartGame(_saveIndex);
 
-		List<ModNewCarData> parksCars = new List<ModNewCarData>();
+		/*List<ModNewCarData> parksCars = new List<ModNewCarData>();
 		foreach (NewCarData carData in SavesManager.currentSave.carsOnParking)
 		{
 			parksCars.Add(new ModNewCarData(carData));
-		}
-		ServerSend.StartPacket(SavesManager.ModSaves[_saveIndex].selectedGamemode, parksCars);
+		}*/
+		ServerSend.StartPacket(SavesManager.ModSaves[_saveIndex].selectedGamemode/*, parksCars*/);
 	}
 	
 	

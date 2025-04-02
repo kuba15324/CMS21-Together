@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using CMS21Together.ClientSide.Data;
-using CMS21Together.ClientSide.Data.Garage.Car;
 
 namespace CMS21Together.Shared.Data.Vanilla.Cars;
 
@@ -49,12 +48,7 @@ public class ModPartScript
 			unmountWith = new List<ModPartScript>();
 			foreach (var part in data.unmountWith)
 			{
-				PartUpdateHooks.FindPartInDictionaries(car, part, out var partType, out var key, out var index);
-
-				if (index == null)
-					unmountWith.Add(new ModPartScript(part, key, -1, partType));
-				else
-					unmountWith.Add(new ModPartScript(part, key, index.Value, partType));
+				//TODO: Remake this!!!
 			}
 		}
 

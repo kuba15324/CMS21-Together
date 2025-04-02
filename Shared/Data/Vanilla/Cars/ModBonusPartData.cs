@@ -15,6 +15,8 @@ public struct ModBonusPartsData
 
 	public ModBonusPartsData(BonusPartsData data)
 	{
+		if (data == null) return;
+		
 		IDs = data.IDs;
 		IsPainted = data.IsPainted;
 		Color = new ModCustomColor[data.Color.Count];
