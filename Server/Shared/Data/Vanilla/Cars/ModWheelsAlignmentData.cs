@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Server.Shared.Data.Vanilla.Cars;
 
@@ -9,22 +9,4 @@ public struct ModWheelsAlignmentData
 	public float FR;
 	public float RL;
 	public float RR;
-
-	public ModWheelsAlignmentData(WheelsAlignmentData data)
-	{
-		FL = data.FL;
-		FR = data.FR;
-		RL = data.RL;
-		RR = data.RR;
-	}
-
-	public WheelsAlignmentData ToGame(ModWheelsAlignmentData _data)
-	{
-		var data = new WheelsAlignmentData();
-		data.FL = _data.FL;
-		data.FR = _data.FR;
-		data.RL = _data.RL;
-		data.RR = _data.RR;
-		return data;
-	}
 }

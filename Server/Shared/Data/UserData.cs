@@ -1,7 +1,5 @@
 ﻿using System;
 using Newtonsoft.Json;
-using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace Server.Shared.Data;
 
@@ -19,17 +17,11 @@ public class UserData
 	[JsonIgnore] public bool isReady;
 
 	[JsonIgnore] public GameScene scene;
-	[JsonIgnore] public Vector3Serializable position = new(Vector3.zero);
-	[JsonIgnore] public QuaternionSerializable rotation = new(Quaternion.identity);
+	[JsonIgnore] public Vector3Serializable position;
+	[JsonIgnore] public QuaternionSerializable rotation;
 	[JsonIgnore] public int playerLevel;
 	[JsonIgnore] public int playerExp;
 	[JsonIgnore] public int playerSkillPoints;
-	[JsonIgnore] [NonSerialized] public Vector3Serializable lastPosition;
-	[JsonIgnore] [NonSerialized] public Animator userAnimator;
-
-
-	[JsonIgnore] [NonSerialized] public GameObject userObject;
-	[JsonIgnore] [NonSerialized] public float lastUpdateTime;
 
 	public UserData()
 	{
@@ -46,12 +38,5 @@ public class UserData
 		username = _username;
 		playerID = _playerID;
 		playerGUID = playerGuid;
-	}
-
-	public void DestroyPlayer()
-	{
-		if (userObject == null) return;
-		Object.Destroy(userObject);
-		userObject = null;
 	}
 }

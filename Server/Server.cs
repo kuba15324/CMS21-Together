@@ -1,33 +1,33 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
-using MelonLoader;
 using Server.Data;
 using Server.Shared;
 using Server.Shared.Data;
 using Steamworks;
-using UnityEngine;
 
 namespace Server;
 
 //[RegisterTypeInIl2Cpp]
-public class Server 
+public class Server
 {
 	public delegate void packetHandler(int fromClient, Packet packet);
 
 	public static Server Instance;
 	public static Dictionary<int, packetHandler> packetHandlers;
-	public NetworkType networkType;
-
-	public bool isRunning;
 
 	public Dictionary<int, ServerConnection> clients = new();
+
+	public bool isRunning;
+	public NetworkType networkType;
+
+	public string serverID;
 	public SteamSocket steam;
 	public TcpListener tcp;
 	public UdpClient udp;
-
-	public string serverID;
 
 	public void StartServer(NetworkType type)
 	{
@@ -37,24 +37,23 @@ public class Server
 		InitializeServerData();
 		StartServer();
 	}
-	
+
 	private void StartServer()
 	{
 		if (networkType == NetworkType.Steam)
 		{
 			steam = SteamNetworkingSockets.CreateRelaySocket<SteamSocket>();
 			if (steam != null)
-				MelonLogger.Msg($"[Server] Server is running with SteamID: {steam.GetServerID()}");
+				Console.WriteLine($"[Server] Server is running with SteamID: {steam.GetServerID()}");
 			else
-				MelonLogger.Error("[Server] Failed to create RelaySocket.");
-			
+				Console.WriteLine("[Server] Failed to create RelaySocket.");
+
 			tcp = new TcpListener(IPAddress.Any, 7777); // launch tcp for host and maybe other client?
 			tcp.Start();
 			tcp.BeginAcceptTcpClient(TCPConnectCallback, null);
 
 			udp = new UdpClient(7777);
 			udp.BeginReceive(UDPReceiveCallback, null);
-			
 		}
 		else if (networkType == NetworkType.TCP)
 		{
@@ -64,47 +63,17 @@ public class Server
 
 			udp = new UdpClient(7777);
 			udp.BeginReceive(UDPReceiveCallback, null);
-			
 		}
 
-		Application.runInBackground = true;
 		isRunning = true;
-		MelonLogger.Msg("[Server->StartServer] Server started Succefully.");
+		Console.WriteLine("[Server->StartServer] Server started Succefully.");
 	}
 
-	/*public IEnumerator CloseServer()
+	public void CloseServer()
 	{
-		if (!isRunning) yield break;
-
-		MelonLogger.Msg("[Server->CloseServer] Saving players infos...");
-		ModSaveData save = SavesManager.ModSaves[SavesManager.currentSaveIndex];
-		foreach (var id in clients.Keys)
-		{
-			if (!ServerData.Instance.connectedClients.ContainsKey(id)) continue;
-			
-			string playerGuid = ServerData.Instance.connectedClients[id].playerGUID;
-			PlayerInfo info = save.playerInfos.First(p => playerGuid == p.id);
-			Vector3Serializable pos = ServerData.Instance.connectedClients[id].position;
-			QuaternionSerializable rot = ServerData.Instance.connectedClients[id].rotation;
-			int lvl = ServerData.Instance.connectedClients[id].playerExp;
-			int exp = ServerData.Instance.connectedClients[id].playerLevel;
-			int points = ServerData.Instance.connectedClients[id].playerSkillPoints;
-
-			if (save.playerInfos.Any(p => playerGuid == p.id))
-				info.UpdateStats(pos, rot, exp , lvl, points);
-			if (id != 1) // dont send to host
-				ServerSend.DisconnectPacket(id, "Server is shutting down.");
-		}
-		save.missionFinished = GlobalData.MissionsFinished;
-		save.storyMissionInProgress = GlobalData.IsStoryMissionInProgress;
-		save.money = GlobalData.PlayerMoney;
-		
-		SavesManager.SaveModSave(SavesManager.currentSaveIndex);
-		yield return new WaitForSeconds(1);
-		MelonLogger.Msg("[Server->CloseServer] Successfully Saved players infos!");
+		if (!isRunning) return;
 		
 		isRunning = false;
-		Application.runInBackground = false;
 		if (udp != null)
 			udp.Close();
 		if (tcp != null)
@@ -117,8 +86,8 @@ public class Server
 		if (packetHandlers != null)
 			packetHandlers.Clear();
 
-		MelonLogger.Msg("[Server->CloseServer] Server Closed.");
-	}*/
+		Console.WriteLine("[Server->CloseServer] Server Closed.");
+	}
 
 	private void UDPReceiveCallback(IAsyncResult result)
 	{
@@ -140,7 +109,7 @@ public class Server
 
 				if (clients[_clientId].udp.endPoint == null)
 				{
-					MelonLogger.Msg("[UDPReceiveCallback]Connecting Client.");
+					Console.WriteLine("[UDPReceiveCallback]Connecting Client.");
 					clients[_clientId].Connect(receivedIP);
 					return;
 				}
@@ -151,7 +120,7 @@ public class Server
 		}
 		catch (Exception ex)
 		{
-			MelonLogger.Msg($"[Server->UDPReceiveCallback] Error receiving UDP data: {ex}");
+			Console.WriteLine($"[Server->UDPReceiveCallback] Error receiving UDP data: {ex}");
 		}
 	}
 
@@ -162,18 +131,17 @@ public class Server
 		var _client = tcp.EndAcceptTcpClient(result);
 		tcp.BeginAcceptTcpClient(TCPConnectCallback, null);
 
-		MelonLogger.Msg($"[Server->TCPConnectCallback] Incoming connection from {_client.Client.RemoteEndPoint}...");
+		Console.WriteLine($"[Server->TCPConnectCallback] Incoming connection from {_client.Client.RemoteEndPoint}...");
 
-		for (int i = 1; i <= 4; i++)
-		{
+		for (var i = 1; i <= 4; i++)
 			if (!clients[i].isConnected)
 			{
 				clients[i].Connect(_client);
-				MelonLogger.Msg($"[Server->TCPConnectCallback] Connecting client with id:{i}.");
+				Console.WriteLine($"[Server->TCPConnectCallback] Connecting client with id:{i}.");
 				return;
 			}
-		}
-		MelonLogger.Warning($"[Server->TCPConnectCallback] {_client.Client.RemoteEndPoint} failed to connect: Server full!");
+
+		Console.WriteLine($"[Server->TCPConnectCallback] {_client.Client.RemoteEndPoint} failed to connect: Server full!");
 	}
 
 	private void InitializeServerData()
@@ -233,5 +201,6 @@ public class Server
 			{ (int)PacketTypes.selectedJob, ServerHandle.SelectedJobPacket },
 			{ (int)PacketTypes.endJob, ServerHandle.EndJobPacket }
 		};
+		Console.WriteLine("Data Initialized Correctly!");
 	}
 }

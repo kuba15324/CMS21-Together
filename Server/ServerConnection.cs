@@ -1,6 +1,6 @@
-﻿using System.Net;
+﻿using System;
+using System.Net;
 using System.Net.Sockets;
-using MelonLoader;
 using Server.Data;
 using Server.Shared;
 using Server.Shared.Data;
@@ -52,10 +52,11 @@ public class ServerConnection
 
 	public void SendData(Packet packet, bool reliable)
 	{
-		if(connectionType == NetworkType.Steam)
-		    steam.Send(packet, reliable);
-		else
-		if (connectionType == NetworkType.TCP)
+		if (connectionType == NetworkType.Steam)
+		{
+			steam.Send(packet, reliable);
+		}
+		else if (connectionType == NetworkType.TCP)
 		{
 			if (reliable)
 				tcp.Send(packet);
@@ -78,6 +79,6 @@ public class ServerConnection
 		ServerData.Instance.connectedClients[id] = new UserData(username, id, playerGuid);
 		foreach (var data in ServerData.Instance.connectedClients.Values) ServerSend.UserDataPacket(data, id);
 		ServerSend.UserDataPacket(ServerData.Instance.connectedClients[id]);
-		MelonLogger.Msg($"[ServerConnection->SendToLobby] Sent {username} to lobby!");
+		Console.WriteLine($"[ServerConnection->SendToLobby] Sent {username} to lobby!");
 	}
 }

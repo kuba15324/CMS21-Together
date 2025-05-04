@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace Server.Shared.Data;
 
@@ -10,17 +9,4 @@ public class QuaternionSerializable
 	public float y;
 	public float z;
 	public float w;
-
-	public QuaternionSerializable(Quaternion rotation)
-	{
-		x = rotation.x;
-		y = rotation.y;
-		z = rotation.z;
-		w = rotation.w;
-	}
-
-	public Quaternion toQuaternion()
-	{
-		return new Quaternion(x, y, z, w);
-	}
 }

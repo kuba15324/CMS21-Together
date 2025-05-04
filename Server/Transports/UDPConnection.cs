@@ -1,6 +1,5 @@
 using System;
 using System.Net;
-using MelonLoader;
 using Server.Shared;
 
 namespace Server.Transports;
@@ -43,8 +42,7 @@ public class UDPConnection
 	public void Send(Packet packet)
 	{
 		if (endPoint != null)
-		{
-			Server.Instance.udp.BeginSend(packet.ToArray(), packet.Length(), endPoint, (ar) =>
+			Server.Instance.udp.BeginSend(packet.ToArray(), packet.Length(), endPoint, ar =>
 			{
 				try
 				{
@@ -52,9 +50,8 @@ public class UDPConnection
 				}
 				catch (Exception ex)
 				{
-					MelonLogger.Error($"[UDP]Error while writing data : {ex.Message}");
+					Console.WriteLine($"[UDP]Error while writing data : {ex.Message}");
 				}
 			}, null);
-		}
 	}
 }

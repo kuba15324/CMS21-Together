@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Server.Shared.Data.Vanilla.GarageTool;
 
 namespace Server.Shared.Data;
 
@@ -11,13 +10,12 @@ public class ModSaveData
 	public int saveIndex;
 	public Gamemode selectedGamemode = Gamemode.Sandbox;
 	public bool alreadyLoaded;
-	public List<PlayerInfo> playerInfos = new List<PlayerInfo>();
+	public List<PlayerInfo> playerInfos = new();
 	public long[] inventoryItemUID;
 	public bool storyMissionInProgress;
 	public int missionFinished;
 	public int money;
-	public ModEngineStand additionnalStand;
-	
+
 	public ModSaveData(string saveName, int index, bool loaded)
 	{
 		Name = saveName;
@@ -34,7 +32,6 @@ public class ModSaveData
 		storyMissionInProgress = false;
 		missionFinished = 0;
 		money = 0;
-		additionnalStand = null;
 	}
 
 	public ModSaveData()

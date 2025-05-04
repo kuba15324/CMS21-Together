@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Server.Shared.Data.Vanilla.Cars;
 
@@ -6,16 +6,4 @@ namespace Server.Shared.Data.Vanilla.Cars;
 public class ModNewCarLifterData
 {
 	public int lifterData;
-
-	public ModNewCarLifterData(NewCarLifterData data)
-	{
-		lifterData = data.lifterData;
-	}
-
-	public NewCarLifterData ToGame()
-	{
-		var a = new NewCarLifterData();
-		a.lifterData = lifterData;
-		return a;
-	}
 }

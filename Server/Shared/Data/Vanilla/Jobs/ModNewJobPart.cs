@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Server.Shared.Data.Vanilla.Jobs;
 
@@ -8,20 +8,4 @@ public class ModNewJobPart
 	public string ID;
 	public bool Done;
 	public bool Found;
-
-	public ModNewJobPart(NewJobPart part)
-	{
-		ID = part.ID;
-		Done = part.Done;
-		Found = part.Found;
-	}
-
-	public NewJobPart ToGame()
-	{
-		var a = new NewJobPart();
-		a.ID = ID;
-		a.Done = Done;
-		a.Found = Found;
-		return a;
-	}
 }

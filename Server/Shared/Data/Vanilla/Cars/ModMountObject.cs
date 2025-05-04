@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Server.Shared.Data.Vanilla.Cars;
 
@@ -23,8 +23,4 @@ public class ModMountObject
 	public bool IsStuck;
 	public bool PlayingStuckAnim;
 	public bool canUpdate = true;
-
-	public ModMountObject(MountObject data)
-	{
-	}
 }

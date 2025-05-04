@@ -1,6 +1,5 @@
 using System;
 using System.Net.Sockets;
-using MelonLoader;
 using Server.Shared;
 
 namespace Server.Transports;
@@ -59,7 +58,7 @@ public class TCPConnection
 		catch (Exception _ex)
 		{
 			if (_ex.InnerException is SocketException sockEx && sockEx.ErrorCode != 10054)
-				MelonLogger.Error($"[TCPConnection->ReceiveCallback] Error receiving TCP data: {_ex}");
+				Console.WriteLine($"[TCPConnection->ReceiveCallback] Error receiving TCP data: {_ex}");
 
 			if (Server.Instance.clients.TryGetValue(id, out var client)) client.Disconnect();
 		}
@@ -104,8 +103,7 @@ public class TCPConnection
 	public void Send(Packet packet)
 	{
 		if (socket != null)
-		{
-			stream.BeginWrite(packet.ToArray(), 0, packet.Length(), (ar) =>
+			stream.BeginWrite(packet.ToArray(), 0, packet.Length(), ar =>
 			{
 				try
 				{
@@ -113,12 +111,11 @@ public class TCPConnection
 				}
 				catch (Exception ex)
 				{
-					MelonLogger.Error($"Error while writing data : {ex.Message}");
+					Console.WriteLine($"Error while writing data : {ex.Message}");
 				}
 			}, null);
-		}
 	}
-		
+
 
 	public void Disconnect()
 	{

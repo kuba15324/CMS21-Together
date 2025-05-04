@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using MelonLoader;
 
 namespace Server;
 
@@ -21,7 +20,7 @@ public class ThreadManager
 	{
 		if (_action == null)
 		{
-			MelonLogger.Msg("No action to execute on main thread!");
+			Console.WriteLine("No action to execute on main thread!");
 			return;
 		}
 
@@ -35,7 +34,7 @@ public class ThreadManager
 				}
 				catch (Exception e)
 				{
-					MelonLogger.Msg("Encoutered exception on MainThread: " + e);
+					Console.WriteLine("Encoutered exception on MainThread: " + e);
 				}
 			});
 			actionToExecuteOnMainThread = true;
