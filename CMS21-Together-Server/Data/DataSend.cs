@@ -9,7 +9,7 @@ using Server.Shared.Data.Vanilla.Jobs;
 
 namespace Server.Data;
 
-public static class ServerSend
+public static class DataSend
 {
 	public static void PlayerSpawnPacket(int id, PlayerInfo info)
 	{
@@ -515,25 +515,14 @@ public static class ServerSend
 		}
 	}
 
-	public static void ReadyPacket(int fromClient, bool ready, int id)
-	{
-		using (var packet = new Packet((int)PacketTypes.readyState))
-		{
-			packet.Write(id);
-			packet.Write(ready);
-
-			SendDataToAll(fromClient, packet);
-		}
-	}
-
-	public static void StartPacket(Gamemode gamemode, Dictionary<int, ModNewCarData> parkCars)
+	public static void StartPacket(int id, Gamemode gamemode, Dictionary<int, ModNewCarData> parkCars)
 	{
 		using (var packet = new Packet((int)PacketTypes.start))
 		{
 			packet.Write(gamemode);
 			packet.Write(parkCars);
 
-			SendDataToAll(1, packet);
+			SendData(id, packet);
 		}
 	}
 

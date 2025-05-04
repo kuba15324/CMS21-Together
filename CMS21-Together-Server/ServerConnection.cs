@@ -33,7 +33,7 @@ public class ServerConnection
 		connectionType = NetworkType.TCP;
 		isConnected = true;
 
-		ServerSend.ConnectPacket(id, "Connected to the server.");
+		DataSend.ConnectPacket(id, "Connected to the server.");
 	}
 
 	public void Connect()
@@ -41,7 +41,7 @@ public class ServerConnection
 		connectionType = NetworkType.Steam;
 		isConnected = true;
 
-		ServerSend.ConnectPacket(id, "Connected to the server.");
+		DataSend.ConnectPacket(id, "Connected to the server.");
 	}
 
 	public void Connect(IPEndPoint endpoint)
@@ -72,13 +72,5 @@ public class ServerConnection
 		steam.Disconnect();
 
 		isConnected = false;
-	}
-
-	public void SendToLobby(string username, string playerGuid)
-	{
-		ServerData.Instance.connectedClients[id] = new UserData(username, id, playerGuid);
-		foreach (var data in ServerData.Instance.connectedClients.Values) ServerSend.UserDataPacket(data, id);
-		ServerSend.UserDataPacket(ServerData.Instance.connectedClients[id]);
-		Console.WriteLine($"[ServerConnection->SendToLobby] Sent {username} to lobby!");
 	}
 }

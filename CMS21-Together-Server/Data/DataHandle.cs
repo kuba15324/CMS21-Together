@@ -10,7 +10,7 @@ using Server.Shared.Data.Vanilla.Jobs;
 
 namespace Server.Data;
 
-public static class ServerHandle
+public static class DataHandle
 {
 	public static void ConnectValidationPacket(int fromClient, Packet packet)
 	{
@@ -21,34 +21,31 @@ public static class ServerHandle
 		var modVersion = packet.Read<string>();
 		var playerID = packet.Read<string>();
 
-		/*MelonLogger.Msg($"[ServerHandle->ConnectValidationPacket] Received info : {clientIdCheck},{username},{modVersion}");
+		Console.WriteLine($"[ServerHandle->ConnectValidationPacket] Received info : {clientIdCheck},{username},{modVersion}");
 
-		if (modVersion != "0.5.0")
+		if (modVersion != Program.MOD_VERSION)
 		{
-			ServerSend.DisconnectPacket(fromClient, $"Server mod version is on {"0.5.0"}.");
+			DataSend.DisconnectPacket(fromClient, $"Server mod version is on {Program.MOD_VERSION}.");
 			return;
 		}
 
-		if (gameVersion != ContentManager.Instance.gameVersion)
+		if (gameVersion != Program.GAME_VERSION)
 		{
-			ServerSend.DisconnectPacket(fromClient, $"Server is on game version : {ContentManager.Instance.gameVersion}.");
+			DataSend.DisconnectPacket(fromClient, $"Server is on game version : {Program.GAME_VERSION}.");
 			return;
 		}
-
-		var a = ApiCalls.API_M1(content, ContentManager.Instance.ownedContents);
-		ServerSend.ContentInfoPacket(new ReadOnlyDictionary<string, bool>(a));
 
 		if (fromClient != clientIdCheck)
 		{
-			ServerSend.DisconnectPacket(fromClient, "Error on ClientIdCheck.");
+			DataSend.DisconnectPacket(fromClient, "Error on ClientIdCheck.");
 			return;
 		}
 
 
-		MelonLogger.Msg($"[ServerHandle->ConnectValidationPacket] {username} connected successfully.");
-		Server.Instance.clients[fromClient].SendToLobby(username, playerID);
-
-		if (SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.Any(s => s.id == playerID))
+		Console.WriteLine($"[ServerHandle->ConnectValidationPacket] {username} connected successfully.");
+		ServerData.Instance.connectedClients[fromClient] = new UserData(username, fromClient, playerID);
+		DataSend.StartPacket(fromClient, Gamemode.Sandbox, new Dictionary<int, ModNewCarData>());
+		/*if (SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.Any(s => s.id == playerID))
 			ServerSend.PlayerSpawnPacket(clientIdCheck, SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.First(s => s.id == playerID));
 		else
 		{
@@ -69,16 +66,7 @@ public static class ServerHandle
 			Console.WriteLine($"[ServerHandle->DisconnectPacket] a unknown client with id:{fromclient} as disconnected from server.");
 		}
 	}
-
-	public static void ReadyPacket(int fromClient, Packet packet)
-	{
-		var id = packet.ReadInt();
-		var ready = packet.Read<bool>();
-
-		ServerData.Instance.connectedClients[id].isReady = ready;
-
-		ServerSend.ReadyPacket(fromClient, ready, id);
-	}
+	
 
 	public static void SkillChangePacket(int fromClient, Packet packet)
 	{
@@ -94,7 +82,7 @@ public static class ServerHandle
 		var _position = packet.Read<Vector3Serializable>();
 		ServerData.Instance.connectedClients[fromClient].position = _position;
 
-		ServerSend.PositionPacket(fromClient, _position);
+		DataSend.PositionPacket(fromClient, _position);
 	}
 
 	public static void RotationPacket(int fromClient, Packet packet)
@@ -102,7 +90,7 @@ public static class ServerHandle
 		var _rotation = packet.Read<QuaternionSerializable>();
 		ServerData.Instance.connectedClients[fromClient].rotation = _rotation;
 
-		ServerSend.RotationPacket(fromClient, _rotation);
+		DataSend.RotationPacket(fromClient, _rotation);
 	}
 
 	public static void ItemPacket(int fromClient, Packet _packet)
@@ -192,7 +180,7 @@ public static class ServerHandle
 					break;
 			}
 
-		ServerSend.StatPacket(fromClient, value, type, initial);
+		DataSend.StatPacket(fromClient, value, type, initial);
 	}
 
 	public static void ExpPacket(int fromClient, Packet packet)
@@ -218,7 +206,7 @@ public static class ServerHandle
 		var state = packet.Read<ModLifterState>();
 		var carLoaderID = packet.ReadInt();
 
-		ServerSend.LifterPacket(fromClient, state, carLoaderID);
+		DataSend.LifterPacket(fromClient, state, carLoaderID);
 	}
 
 	public static void LoadJobCarPacket(int fromClient, Packet packet)
@@ -235,7 +223,7 @@ public static class ServerHandle
 		ServerData.Instance.CarSpawnDatas[carLoaderID] = carData;
 		ServerData.Instance.SetLoadJobCar(new ModCar(carLoaderID, carData.carToLoad, carData.configVersion, carData.carPosition, carData.customerCar));
 
-		ServerSend.LoadCarPacket(fromClient, carData, carLoaderID);
+		DataSend.LoadCarPacket(fromClient, carData, carLoaderID);
 	}
 
 	public static void BodyPartPacket(int fromClient, Packet packet)
@@ -244,7 +232,7 @@ public static class ServerHandle
 		var carLoaderID = packet.ReadInt();
 
 		ServerData.Instance.UpdateBodyParts(carPart, carLoaderID);
-		ServerSend.BodyPartPacket(fromClient, carPart, carLoaderID);
+		DataSend.BodyPartPacket(fromClient, carPart, carLoaderID);
 	}
 
 	public static void PartScriptPacket(int fromClient, Packet packet)
@@ -253,7 +241,7 @@ public static class ServerHandle
 		var carLoaderID = packet.ReadInt();
 
 		ServerData.Instance.UpdatePartScripts(partScript, carLoaderID);
-		ServerSend.PartScriptPacket(fromClient, partScript, carLoaderID);
+		DataSend.PartScriptPacket(fromClient, partScript, carLoaderID);
 	}
 
 	public static void CarFluidPacket(int fromClient, Packet packet)
@@ -262,7 +250,7 @@ public static class ServerHandle
 		var fluid = packet.Read<ModFluidData>();
 
 		ServerData.Instance.UpdateFluid(fluid, carLoaderID);
-		ServerSend.CarFluidPacket(fromClient, carLoaderID, fluid);
+		DataSend.CarFluidPacket(fromClient, carLoaderID, fluid);
 	}
 
 	public static void DeleteCarPacket(int fromClient, Packet packet)
@@ -270,7 +258,7 @@ public static class ServerHandle
 		var carLoaderID = packet.ReadInt();
 
 		ServerData.Instance.DeleteCar(carLoaderID);
-		ServerSend.DeleteCarPacket(fromClient, carLoaderID);
+		DataSend.DeleteCarPacket(fromClient, carLoaderID);
 	}
 
 	public static void CarPositionPacket(int fromClient, Packet packet)
@@ -279,7 +267,7 @@ public static class ServerHandle
 		var carLoaderID = packet.ReadInt();
 
 		ServerData.Instance.ChangePosition(carLoaderID, placeNo);
-		ServerSend.CarPositionPacket(fromClient, carLoaderID, placeNo);
+		DataSend.CarPositionPacket(fromClient, carLoaderID, placeNo);
 	}
 
 	public static void GarageUpgradePacket(int fromClient, Packet packet)
@@ -287,7 +275,7 @@ public static class ServerHandle
 		var upgrade = packet.Read<GarageUpgrade>();
 
 		ServerData.Instance.SetGarageUpgrade(upgrade);
-		ServerSend.GarageUpgradePacket(fromClient, upgrade);
+		DataSend.GarageUpgradePacket(fromClient, upgrade);
 	}
 
 	public static void JobPacket(int fromClient, Packet packet)
@@ -296,7 +284,7 @@ public static class ServerHandle
 
 		//MelonLogger.Msg("SV: Received JobPacket!");
 		ServerData.Instance.AddJob(job);
-		ServerSend.JobPacket(fromClient, job);
+		DataSend.JobPacket(fromClient, job);
 	}
 
 	public static void JobActionPacket(int fromClient, Packet packet)
@@ -306,7 +294,7 @@ public static class ServerHandle
 
 		//MelonLogger.Msg("SV: Received JobAction!");
 		ServerData.Instance.RemoveJob(job.id);
-		ServerSend.JobActionPacket(fromClient, job, takeJob);
+		DataSend.JobActionPacket(fromClient, job, takeJob);
 	}
 
 	public static void SelectedJobPacket(int fromClient, Packet packet)
@@ -316,7 +304,7 @@ public static class ServerHandle
 
 		//MelonLogger.Msg("cl: Received SelectedJobPacket!");
 		ServerData.Instance.UpdateSelectedJobs(job, action);
-		ServerSend.SelectedJobPacket(fromClient, job, action);
+		DataSend.SelectedJobPacket(fromClient, job, action);
 	}
 
 	public static void EndJobPacket(int fromClient, Packet packet)
@@ -325,7 +313,7 @@ public static class ServerHandle
 
 		//MelonLogger.Msg("SV : endjob !");
 		ServerData.Instance.EndJob(job);
-		ServerSend.EndJobPacket(fromClient, job);
+		DataSend.EndJobPacket(fromClient, job);
 	}
 
 	public static void SceneChangePacket(int fromClient, Packet packet)
@@ -333,7 +321,7 @@ public static class ServerHandle
 		var scene = packet.Read<GameScene>();
 
 		ServerData.Instance.connectedClients[fromClient].scene = scene;
-		ServerSend.SceneChangePacket(fromClient, scene);
+		DataSend.SceneChangePacket(fromClient, scene);
 	}
 
 	public static void ToolsMovePacket(int _fromClient, Packet _packet)
@@ -344,7 +332,7 @@ public static class ServerHandle
 
 		ServerData.Instance.ChangeToolPosition(tool, place);
 
-		ServerSend.ToolsMovePacket(_fromClient, tool, place, playSound);
+		DataSend.ToolsMovePacket(_fromClient, tool, place, playSound);
 	}
 
 
@@ -355,13 +343,13 @@ public static class ServerHandle
 		var mount = packet.Read<bool>();
 
 		ServerData.Instance.SetSpringClampState(false, item);
-		ServerSend.SetSpringClampPacket(fromClient, item, instant, mount);
+		DataSend.SetSpringClampPacket(fromClient, item, instant, mount);
 	}
 
 	public static void SpringClampClearPacket(int fromClient, Packet packet)
 	{
 		ServerData.Instance.SetSpringClampState(true, null);
-		ServerSend.SpringClampClearPacket(fromClient);
+		DataSend.SpringClampClearPacket(fromClient);
 	}
 
 	public static void SetTireChangerPacket(int fromClient, Packet packet)
@@ -371,20 +359,20 @@ public static class ServerHandle
 		var connect = packet.Read<bool>();
 
 		ServerData.Instance.SetTireChangerState(false, item);
-		ServerSend.SetTireChangerPacket(fromClient, item, instant, connect);
+		DataSend.SetTireChangerPacket(fromClient, item, instant, connect);
 	}
 
 	public static void ClearTireChangerPacket(int fromClient, Packet packet)
 	{
 		ServerData.Instance.SetTireChangerState(true, null);
-		ServerSend.ClearTireChangerPacket(fromClient);
+		DataSend.ClearTireChangerPacket(fromClient);
 	}
 
 	public static void OilBin(int _fromclient, Packet _packet)
 	{
 		var loaderID = _packet.ReadInt();
 
-		ServerSend.SendOilBin(_fromclient, loaderID);
+		DataSend.SendOilBin(_fromclient, loaderID);
 	}
 
 	public static void WheelBalancePacket(int fromClient, Packet packet)
@@ -395,11 +383,11 @@ public static class ServerHandle
 		if ((ModWheelBalancerActionType)aType == ModWheelBalancerActionType.start || (ModWheelBalancerActionType)aType == ModWheelBalancerActionType.setGroup)
 		{
 			item = packet.Read<ModGroupItem>();
-			ServerSend.WheelBalancerPacket(fromClient, (ModWheelBalancerActionType)aType, item);
+			DataSend.WheelBalancerPacket(fromClient, (ModWheelBalancerActionType)aType, item);
 			return;
 		}
 
-		ServerSend.WheelBalancerPacket(fromClient, (ModWheelBalancerActionType)aType);
+		DataSend.WheelBalancerPacket(fromClient, (ModWheelBalancerActionType)aType);
 	}
 
 
@@ -412,11 +400,11 @@ public static class ServerHandle
 		{
 			item = packet.Read<ModGroupItem>();
 
-			ServerSend.EngineCraneHandlePacket(fromClient, action, carLoaderID, item);
+			DataSend.EngineCraneHandlePacket(fromClient, action, carLoaderID, item);
 			return;
 		}
 
-		ServerSend.EngineCraneHandlePacket(fromClient, action, carLoaderID);
+		DataSend.EngineCraneHandlePacket(fromClient, action, carLoaderID);
 	}
 
 	public static void EngineStandSetGroupPacket(int fromClient, Packet packet)
@@ -427,7 +415,7 @@ public static class ServerHandle
 
 		Console.WriteLine("SV: received new engine");
 		ServerData.Instance.SetEngineOnStand(engineGroup, position, alt);
-		ServerSend.EngineStandSetGroupPacket(fromClient, engineGroup, position, alt);
+		DataSend.EngineStandSetGroupPacket(fromClient, engineGroup, position, alt);
 	}
 
 
@@ -436,7 +424,7 @@ public static class ServerHandle
 		var alt = packet.Read<bool>();
 
 		ServerData.Instance.ClearEngineFromStand(alt);
-		ServerSend.EngineStandTakeOffPacket(fromClient, alt);
+		DataSend.EngineStandTakeOffPacket(fromClient, alt);
 	}
 
 	public static void EngineStandAnglePacket(int fromClient, Packet packet)
@@ -445,7 +433,7 @@ public static class ServerHandle
 		var alt = packet.Read<bool>();
 
 		ServerData.Instance.IncreaseStandAngle(val, alt);
-		ServerSend.IncreaseStandAnglePacket(fromClient, val, alt);
+		DataSend.IncreaseStandAnglePacket(fromClient, val, alt);
 	}
 
 	public static void CarWashPacket(int fromClient, Packet packet)
@@ -454,7 +442,7 @@ public static class ServerHandle
 		var interior = packet.Read<bool>();
 
 		ServerData.Instance.SetCarWash(loaderID, interior);
-		ServerSend.CarWashPacket(fromClient, loaderID, interior);
+		DataSend.CarWashPacket(fromClient, loaderID, interior);
 	}
 
 	public static void WelderPacket(int fromClient, Packet packet)
@@ -462,7 +450,7 @@ public static class ServerHandle
 		var loaderID = packet.ReadInt();
 
 		ServerData.Instance.SetWelder(loaderID);
-		ServerSend.WelderPacket(fromClient, loaderID);
+		DataSend.WelderPacket(fromClient, loaderID);
 	}
 
 	public static void CarPaintPacket(int fromClient, Packet packet)
@@ -470,7 +458,7 @@ public static class ServerHandle
 		var color = packet.Read<ModColor>();
 
 		ServerData.Instance.SetCarColor(color);
-		ServerSend.CarPaintPacket(fromClient, color);
+		DataSend.CarPaintPacket(fromClient, color);
 	}
 
 	public static void AddCarToParkPacket(int fromClient, Packet packet)
@@ -479,7 +467,7 @@ public static class ServerHandle
 		var index = packet.ReadInt();
 
 		ServerData.Instance.AddCarToPark(car, index);
-		ServerSend.AddCarToParkPacket(fromClient, car, index);
+		DataSend.AddCarToParkPacket(fromClient, car, index);
 	}
 
 	public static void RemoveCarFromParkPacket(int fromClient, Packet packet)
@@ -487,7 +475,7 @@ public static class ServerHandle
 		var index = packet.ReadInt();
 
 		ServerData.Instance.RemoveCarFromPark(index);
-		ServerSend.RemoveCarFromParkPacket(fromClient, index);
+		DataSend.RemoveCarFromParkPacket(fromClient, index);
 	}
 
 	public static void RepairPartPacket(int fromClient, Packet packet)
@@ -497,7 +485,7 @@ public static class ServerHandle
 		var success = packet.Read<bool>();
 
 		ServerData.Instance.UpdatePartInfo(info, isBody, success);
-		ServerSend.RepairPartPacket(fromClient, info, isBody, success);
+		DataSend.RepairPartPacket(fromClient, info, isBody, success);
 	}
 
 	public static void ResyncPacket(int fromClient, Packet packet)

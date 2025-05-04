@@ -1,12 +1,14 @@
 ﻿using System;
 using System.Threading;
-using Server;
 using Server.Shared.Data;
+
+namespace Server;
 
 public static class Program
 {
-	private static Server.Server server;
 	private static bool isRunning = true;
+	public const string GAME_VERSION = "1.0.37.hf2";
+	public const string MOD_VERSION = "0.5.0";
 
 	public static void Main(string[] args)
 	{
@@ -17,12 +19,12 @@ public static class Program
 		{
 			Console.WriteLine("Arrêt du serveur...");
 			isRunning = false;
-			 server.CloseServer();
+			 Server.Instance.CloseServer();
 			e.Cancel = true; // Empêche la fermeture brutale
 		};
 
-		server = new Server.Server();
-		server.StartServer(NetworkType.TCP);
+		Server.Instance = new Server();
+		Server.Instance.StartServer(NetworkType.TCP);
 
 		Console.WriteLine("Serveur démarré. Appuyez sur Ctrl+C pour arrêter.");
 
@@ -30,11 +32,7 @@ public static class Program
 		while (isRunning)
 		{
 			ThreadManager.UpdateThread();
-
-			// Dors pour éviter de surcharger le CPU (ex: 1000 FPS → 1ms de pause)
-			Thread.Sleep(1);
+			Thread.Sleep(2);
 		}
-
-		Console.WriteLine("Serveur arrêté proprement.");
 	}
 }

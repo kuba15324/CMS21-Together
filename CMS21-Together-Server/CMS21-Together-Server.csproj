@@ -9,7 +9,7 @@
         <OutputType>Exe</OutputType>
         <AppDesignerFolder>Properties</AppDesignerFolder>
         <RootNamespace>Server</RootNamespace>
-        <AssemblyName>Server</AssemblyName>
+        <AssemblyName>CMS21-Together-Server</AssemblyName>
         <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
         <FileAlignment>512</FileAlignment>
         <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -36,10 +36,10 @@
     </PropertyGroup>
     <ItemGroup>
         <Reference Include="Facepunch.Steamworks.Win64">
-            <HintPath>Libs\Facepunch.Steamworks.Win64.dll</HintPath>
+          <HintPath>Libs\Facepunch.Steamworks.Win64.dll</HintPath>
         </Reference>
         <Reference Include="Newtonsoft.Json">
-            <HintPath>Libs\Newtonsoft.Json.dll</HintPath>
+          <HintPath>Libs\Newtonsoft.Json.dll</HintPath>
         </Reference>
         <Reference Include="System"/>
         <Reference Include="System.Core"/>
@@ -48,9 +48,9 @@
     </ItemGroup>
     <ItemGroup>
         <Compile Include="Data\ServerData.cs"/>
-        <Compile Include="Data\ServerHandle.cs"/>
+        <Compile Include="Data\DataHandle.cs" />
         <Compile Include="Data\ServerResyncs.cs"/>
-        <Compile Include="Data\ServerSend.cs"/>
+        <Compile Include="Data\DataSend.cs" />
         <Compile Include="Program.cs"/>
         <Compile Include="Properties\AssemblyInfo.cs"/>
         <Compile Include="Server.cs"/>
@@ -128,10 +128,7 @@
         <Compile Include="Transports\UDPConnection.cs"/>
     </ItemGroup>
     <ItemGroup>
-        <Content Include="Libs\0Harmony.dll"/>
-        <Content Include="Libs\Assembly-CSharp-firstpass.dll"/>
         <Content Include="Libs\Facepunch.Steamworks.Win64.dll"/>
-        <Content Include="Libs\Il2Cppmscorlib.dll"/>
         <Content Include="Libs\Newtonsoft.Json.dll"/>
     </ItemGroup>
     <ItemGroup>
