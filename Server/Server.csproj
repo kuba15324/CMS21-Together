@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+            Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')"/>
+    <PropertyGroup>
+        <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+        <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+        <ProjectGuid>{13B5F94E-FDA8-4D17-B512-B11046F1E2C0}</ProjectGuid>
+        <OutputType>Exe</OutputType>
+        <AppDesignerFolder>Properties</AppDesignerFolder>
+        <RootNamespace>Server</RootNamespace>
+        <AssemblyName>Server</AssemblyName>
+        <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+        <FileAlignment>512</FileAlignment>
+        <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>full</DebugType>
+        <Optimize>false</Optimize>
+        <OutputPath>bin\Debug\</OutputPath>
+        <DefineConstants>DEBUG;TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugType>pdbonly</DebugType>
+        <Optimize>true</Optimize>
+        <OutputPath>bin\Release\</OutputPath>
+        <DefineConstants>TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="0Harmony">
+          <HintPath>Libs\0Harmony.dll</HintPath>
+        </Reference>
+        <Reference Include="Assembly-CSharp">
+          <HintPath>Libs\Assembly-CSharp.dll</HintPath>
+        </Reference>
+        <Reference Include="Assembly-CSharp-firstpass">
+          <HintPath>Libs\Assembly-CSharp-firstpass.dll</HintPath>
+        </Reference>
+        <Reference Include="Facepunch.Steamworks.Win64">
+          <HintPath>Libs\Facepunch.Steamworks.Win64.dll</HintPath>
+        </Reference>
+        <Reference Include="Il2Cppmscorlib">
+          <HintPath>Libs\Il2Cppmscorlib.dll</HintPath>
+        </Reference>
+        <Reference Include="MelonLoader">
+          <HintPath>Libs\MelonLoader.dll</HintPath>
+        </Reference>
+        <Reference Include="Newtonsoft.Json">
+          <HintPath>Libs\Newtonsoft.Json.dll</HintPath>
+        </Reference>
+        <Reference Include="System"/>
+        <Reference Include="System.Core"/>
+        <Reference Include="System.Data"/>
+        <Reference Include="System.Xml"/>
+        <Reference Include="UnhollowerBaseLib">
+          <HintPath>Libs\UnhollowerBaseLib.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine">
+          <HintPath>Libs\UnityEngine.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.AnimationModule">
+          <HintPath>Libs\UnityEngine.AnimationModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.AssetBundleModule">
+          <HintPath>Libs\UnityEngine.AssetBundleModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+          <HintPath>Libs\UnityEngine.CoreModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.ImageConversionModule">
+          <HintPath>Libs\UnityEngine.ImageConversionModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.IMGUIModule">
+          <HintPath>Libs\UnityEngine.IMGUIModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.InputLegacyModule">
+          <HintPath>Libs\UnityEngine.InputLegacyModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.InputModule">
+          <HintPath>Libs\UnityEngine.InputModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.JSONSerializeModule">
+          <HintPath>Libs\UnityEngine.JSONSerializeModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.ParticleSystemModule">
+          <HintPath>Libs\UnityEngine.ParticleSystemModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.PhysicsModule">
+          <HintPath>Libs\UnityEngine.PhysicsModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.TextCoreModule">
+          <HintPath>Libs\UnityEngine.TextCoreModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.TextRenderingModule">
+          <HintPath>Libs\UnityEngine.TextRenderingModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+          <HintPath>Libs\UnityEngine.UI.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.UIElementsModule">
+          <HintPath>Libs\UnityEngine.UIElementsModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.UIModule">
+          <HintPath>Libs\UnityEngine.UIModule.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="Data\ServerData.cs" />
+        <Compile Include="Data\ServerHandle.cs" />
+        <Compile Include="Data\ServerResyncs.cs" />
+        <Compile Include="Data\ServerSend.cs" />
+        <Compile Include="Program.cs"/>
+        <Compile Include="Properties\AssemblyInfo.cs"/>
+        <Compile Include="Server.cs" />
+        <Compile Include="ServerConnection.cs" />
+        <Compile Include="Shared\ApiCalls.cs" />
+        <Compile Include="Shared\ConvertExtentions.cs" />
+        <Compile Include="Shared\DataHelper.cs" />
+        <Compile Include="Shared\Data\ButtonState.cs" />
+        <Compile Include="Shared\Data\CustomUISection.cs" />
+        <Compile Include="Shared\Data\Gamemode.cs" />
+        <Compile Include="Shared\Data\GameScene.cs" />
+        <Compile Include="Shared\Data\ModCar.cs" />
+        <Compile Include="Shared\Data\ModSaveData.cs" />
+        <Compile Include="Shared\Data\NetworkType.cs" />
+        <Compile Include="Shared\Data\PlayerInfo.cs" />
+        <Compile Include="Shared\Data\QuaternionSerializable.cs" />
+        <Compile Include="Shared\Data\UserData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModBodyPartData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModBonusPartData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModCarFluid.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModCarFluidType.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModCarInfoData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModCarPart.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModCarPlace.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModFluidData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModFluidsData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModGearboxData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModHeadLampAlignmentData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModLicencePlatesData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModMountObject.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModMountObjectData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModNewCarData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModNewCarLifterData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModNewCarLoaderData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModPartData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModPartScript.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModPartType.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModTuningData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModWheelData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Cars\ModWheelsAlignmentData.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageTool\ModEngineData.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageTool\ModEngineStand.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageTool\ModIOSpecialType.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageTool\ModNewMachines.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageTool\ModNewUnlockedPosition.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageTool\ModToolsData.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageTool\ModWheelBalancerActionType.cs" />
+        <Compile Include="Shared\Data\Vanilla\GarageUpgrade.cs" />
+        <Compile Include="Shared\Data\Vanilla\Jobs\ModJob.cs" />
+        <Compile Include="Shared\Data\Vanilla\Jobs\ModJobPart.cs" />
+        <Compile Include="Shared\Data\Vanilla\Jobs\ModJobTask.cs" />
+        <Compile Include="Shared\Data\Vanilla\Jobs\ModNewJobPart.cs" />
+        <Compile Include="Shared\Data\Vanilla\Jobs\ModNewJobsData.cs" />
+        <Compile Include="Shared\Data\Vanilla\Jobs\ModNewJobTaskWrapper.cs" />
+        <Compile Include="Shared\Data\Vanilla\Jobs\ModNewJobWrapper.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModColor.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModDifficultyLevel.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModGroupItem.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModItem.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModLifterState.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModLPData.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModNewGlobalDataWrapper.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModNewInventoryData.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModNewUpgradeSystemData.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModPaintData.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModPaintType.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModPartInfo.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModProfileData.cs" />
+        <Compile Include="Shared\Data\Vanilla\ModStats.cs" />
+        <Compile Include="Shared\Data\Vector3Serializable.cs" />
+        <Compile Include="Shared\Packet.cs" />
+        <Compile Include="Shared\PacketTypes.cs" />
+        <Compile Include="Shared\SteamworksUtils.cs" />
+        <Compile Include="SteamSocket.cs" />
+        <Compile Include="ThreadManager.cs" />
+        <Compile Include="Transports\SteamConnection.cs" />
+        <Compile Include="Transports\TCPConnection.cs" />
+        <Compile Include="Transports\UDPConnection.cs" />
+    </ItemGroup>
+    <ItemGroup>
+      <Content Include="Libs\0Harmony.dll" />
+      <Content Include="Libs\Assembly-CSharp-firstpass.dll" />
+      <Content Include="Libs\Facepunch.Steamworks.Win64.dll" />
+      <Content Include="Libs\Il2Cppmscorlib.dll" />
+      <Content Include="Libs\MelonLoader.dll" />
+      <Content Include="Libs\Newtonsoft.Json.dll" />
+      <Content Include="Libs\UnityEngine.AssetBundleModule.dll" />
+      <Content Include="Libs\UnityEngine.CoreModule.dll" />
+      <Content Include="Libs\UnityEngine.dll" />
+      <Content Include="Libs\UnityEngine.ImageConversionModule.dll" />
+      <Content Include="Libs\UnityEngine.IMGUIModule.dll" />
+      <Content Include="Libs\UnityEngine.InputModule.dll" />
+      <Content Include="Libs\UnityEngine.ParticleSystemModule.dll" />
+      <Content Include="Libs\UnityEngine.PhysicsModule.dll" />
+      <Content Include="Libs\UnityEngine.TextCoreModule.dll" />
+      <Content Include="Libs\UnityEngine.TextRenderingModule.dll" />
+      <Content Include="Libs\UnityEngine.UI.dll" />
+      <Content Include="Libs\UnityEngine.UIElementsModule.dll" />
+    </ItemGroup>
+    <ItemGroup>
+      <None Include="App.config" />
+    </ItemGroup>
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+    <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+         Other similar extension points exist, see Microsoft.Common.targets.
+    <Target Name="BeforeBuild">
+    </Target>
+    <Target Name="AfterBuild">
+    </Target>
+    -->
+
+</Project>
