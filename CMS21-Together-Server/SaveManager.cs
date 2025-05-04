@@ -20,7 +20,7 @@ public class SaveManager
 		autosaveTimer.AutoReset = true;
 		autosaveTimer.Enabled = true;
 
-		Console.WriteLine($"[AutoSave] Initialisé, sauvegarde toutes les {intervalMinutes} minutes.");
+		Console.WriteLine($"[AutoSave] Initialized, saves every {intervalMinutes} minutes.");
 	}
 	
 	public static void Save(ServerData data)
@@ -29,11 +29,11 @@ public class SaveManager
 		{
 			var json = JsonConvert.SerializeObject(data, Formatting.Indented);
 			File.WriteAllText(savePath, json);
-			Console.WriteLine("[ServerSaveManager] Données sauvegardées !");
+			Console.WriteLine("[ServerSaveManager] Game saved !");
 		}
 		catch (Exception ex)
 		{
-			Console.WriteLine($"[ServerSaveManager] Erreur de sauvegarde : {ex}");
+			Console.WriteLine($"[ServerSaveManager] Error on save : {ex}");
 		}
 	}
 
@@ -43,18 +43,18 @@ public class SaveManager
 		{
 			if (!File.Exists(savePath))
 			{
-				Console.WriteLine("[ServerSaveManager] Aucune sauvegarde trouvée, création d'une nouvelle instance.");
+				Console.WriteLine("[ServerSaveManager] No Save Found. Creating a new one");
 				return new ServerData();
 			}
 
 			var json = File.ReadAllText(savePath);
 			var data = JsonConvert.DeserializeObject<ServerData>(json);
-			Console.WriteLine("[ServerSaveManager] Données chargées !");
+			Console.WriteLine("[ServerSaveManager] Data Loaded! !");
 			return data ?? new ServerData(); // fallback
 		}
 		catch (Exception ex)
 		{
-			Console.WriteLine($"[ServerSaveManager] Erreur de chargement : {ex}");
+			Console.WriteLine($"[ServerSaveManager] Error when loading save! : {ex}");
 			return new ServerData();
 		}
 	}

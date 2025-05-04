@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using Server.Data;
 using Server.Shared.Data;
 
 namespace Server;
@@ -25,7 +26,7 @@ public static class Program
 		Server.Instance = new Server();
 		Server.Instance.StartServer(NetworkType.TCP);
 
-		Console.WriteLine("Serveur démarré. Appuyez sur Ctrl+C pour arrêter.");
+		Console.WriteLine("Serveur started. Press Ctrl+C to shutdown.");
 
 		// Boucle principale
 		while (isRunning)
@@ -33,5 +34,7 @@ public static class Program
 			ThreadManager.UpdateThread();
 			Thread.Sleep(2);
 		}
+		
+		SaveManager.Save(ServerData.Instance);
 	}
 }
