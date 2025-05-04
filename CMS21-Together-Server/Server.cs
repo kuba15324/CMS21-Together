@@ -33,9 +33,10 @@ public class Server
 	{
 		serverID = null;
 		networkType = type;
-		ServerData.Instance = new ServerData();
+		ServerData.Instance = SaveManager.Load();
 		InitializeServerData();
 		StartServer();
+		SaveManager.InitAutoSave(ServerData.Instance);
 	}
 
 	private void StartServer()
@@ -67,6 +68,7 @@ public class Server
 
 		isRunning = true;
 		Console.WriteLine("[Server->StartServer] Server started Succefully.");
+		SaveManager.Save(ServerData.Instance);
 	}
 
 	public void CloseServer()
@@ -200,6 +202,5 @@ public class Server
 			{ (int)PacketTypes.selectedJob, DataHandle.SelectedJobPacket },
 			{ (int)PacketTypes.endJob, DataHandle.EndJobPacket }
 		};
-		Console.WriteLine("Data Initialized Correctly!");
 	}
 }

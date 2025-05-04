@@ -44,7 +44,7 @@ public static class DataHandle
 
 		Console.WriteLine($"[ServerHandle->ConnectValidationPacket] {username} connected successfully.");
 		ServerData.Instance.connectedClients[fromClient] = new UserData(username, fromClient, playerID);
-		DataSend.StartPacket(fromClient, Gamemode.Sandbox, new Dictionary<int, ModNewCarData>());
+		DataSend.StartPacket(fromClient, ConfigManager.GetGamemode(), new Dictionary<int, ModNewCarData>());
 		/*if (SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.Any(s => s.id == playerID))
 			ServerSend.PlayerSpawnPacket(clientIdCheck, SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.First(s => s.id == playerID));
 		else

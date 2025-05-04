@@ -13,16 +13,15 @@ public static class Program
 	public static void Main(string[] args)
 	{
 		Console.Title = "CMS21 Dedicated Server";
-
-		// Gestion de la fermeture (Ctrl+C)
+		
 		Console.CancelKeyPress += (sender, e) =>
 		{
-			Console.WriteLine("Arrêt du serveur...");
 			isRunning = false;
 			 Server.Instance.CloseServer();
-			e.Cancel = true; // Empêche la fermeture brutale
+			e.Cancel = true;
 		};
 
+		ConfigManager.LoadConfig();
 		Server.Instance = new Server();
 		Server.Instance.StartServer(NetworkType.TCP);
 

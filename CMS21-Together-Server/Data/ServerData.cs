@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 using Server.Shared.Data;
 using Server.Shared.Data.Vanilla;
 using Server.Shared.Data.Vanilla.Cars;
@@ -9,15 +10,16 @@ using Server.Shared.Data.Vanilla.Jobs;
 
 namespace Server.Data;
 
+[Serializable]
 public class ServerData
 {
-	public static ServerData Instance;
+	[JsonIgnore] public static ServerData Instance;
+	[JsonIgnore] public Dictionary<int, UserData> connectedClients = new();
+	
 	public Dictionary<int, ModNewCarData> CarOnPark = new();
-
 	public Dictionary<int, ModCarInfo> CarPartInfo = new();
 	public Dictionary<int, ModNewCarData> CarSpawnDatas = new();
 
-	public Dictionary<int, UserData> connectedClients = new();
 	public ModEngineStand engineStand = new();
 	public ModEngineStand engineStand2 = new();
 	public float engineStand2Angle;
@@ -48,7 +50,6 @@ public class ServerData
 		if (CarPartInfo.ContainsKey(carLoaderID))
 			CarPartInfo.Remove(carLoaderID);
 	}
-
 	public void UpdatePartScripts(ModPartScript partScript, int carLoaderID)
 	{
 		if (carLoaderID == -1 || carLoaderID == -2)
@@ -357,6 +358,7 @@ public class ServerData
 	}
 }
 
+[Serializable]
 public class GarageTool
 {
 	public bool additionalState;
@@ -364,6 +366,7 @@ public class GarageTool
 	public bool isMounted;
 }
 
+[Serializable]
 public class ModCarInfo
 {
 	public Dictionary<int, ModCarPart> BodyPartsReferences = new();
