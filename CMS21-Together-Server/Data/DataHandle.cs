@@ -206,6 +206,7 @@ public static class DataHandle
 	{
 		var carData = packet.Read<ModCar>();
 		ServerData.Instance.SetLoadJobCar(carData);
+		Console.WriteLine("Received a jobCar.");
 	}
 
 	public static void LoadCarPacket(int fromClient, Packet packet)
@@ -216,6 +217,7 @@ public static class DataHandle
 		ServerData.Instance.CarSpawnDatas[carLoaderID] = carData;
 		ServerData.Instance.SetLoadJobCar(new ModCar(carLoaderID, carData.carToLoad, carData.configVersion, carData.carPosition, carData.customerCar));
 
+		Console.WriteLine("Received new car.");
 		DataSend.LoadCarPacket(fromClient, carData, carLoaderID);
 	}
 
@@ -226,6 +228,7 @@ public static class DataHandle
 
 		ServerData.Instance.UpdateBodyParts(carPart, carLoaderID);
 		DataSend.BodyPartPacket(fromClient, carPart, carLoaderID);
+		Console.WriteLine("Received BodyPart");
 	}
 
 	public static void PartScriptPacket(int fromClient, Packet packet)
@@ -235,6 +238,7 @@ public static class DataHandle
 
 		ServerData.Instance.UpdatePartScripts(partScript, carLoaderID);
 		DataSend.PartScriptPacket(fromClient, partScript, carLoaderID);
+		Console.WriteLine("Received PartScript");
 	}
 
 	public static void CarFluidPacket(int fromClient, Packet packet)

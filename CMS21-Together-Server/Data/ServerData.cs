@@ -160,6 +160,7 @@ public class ServerData
 	public void ChangeToolPosition(ModIOSpecialType tool, ModCarPlace place)
 	{
 		toolsPosition[tool] = place;
+		Console.WriteLine($"Received new position for {tool} : {place}");
 	}
 
 	public void SetSpringClampState(bool remove, ModGroupItem item)

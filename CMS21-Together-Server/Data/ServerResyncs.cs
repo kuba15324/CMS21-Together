@@ -14,26 +14,32 @@ public static class ServerResyncs
 
 		DataSend.LoadCarPacket(playerID, carToResync, carLoaderID, true);
 
-		foreach (var partsReference in carInfo.BodyPartsReferences) DataSend.BodyPartPacket(playerID, partsReference.Value, carLoaderID, true);
+		foreach (var partsReference in carInfo.BodyPartsReferences) 
+			DataSend.BodyPartPacket(playerID, partsReference.Value, carLoaderID, true);
 
 		foreach (var partsReference in carInfo.OtherPartsReferences)
-		foreach (var modPartScript in partsReference.Value)
 		{
-			DataSend.PartScriptPacket(playerID, modPartScript.Value, carLoaderID, true);
-			Console.WriteLine("Sent part.");
+			foreach (var modPartScript in partsReference.Value)
+			{
+				DataSend.PartScriptPacket(playerID, modPartScript.Value, carLoaderID, true);
+				Console.WriteLine("Sent part.");
+			}
 		}
 
-		foreach (var partsReference in carInfo.DriveshaftPartsReferences) DataSend.PartScriptPacket(playerID, partsReference.Value, carLoaderID, true);
+		foreach (var partsReference in carInfo.DriveshaftPartsReferences)
+			DataSend.PartScriptPacket(playerID, partsReference.Value, carLoaderID, true);
 
-		foreach (var partsReference in carInfo.EnginePartsReferences) DataSend.PartScriptPacket(playerID, partsReference.Value, carLoaderID, true);
+		foreach (var partsReference in carInfo.EnginePartsReferences)
+			DataSend.PartScriptPacket(playerID, partsReference.Value, carLoaderID, true);
 
 		foreach (var partsReference in carInfo.SuspensionPartsReferences)
-		foreach (var modPartScript in partsReference.Value)
 		{
-			DataSend.PartScriptPacket(playerID, modPartScript.Value, carLoaderID, true);
-			Console.WriteLine("Sent part.");
+			foreach (var modPartScript in partsReference.Value)
+			{
+				DataSend.PartScriptPacket(playerID, modPartScript.Value, carLoaderID, true);
+				Console.WriteLine("Sent part.");
+			}
 		}
-
 		Console.WriteLine("[ServerResyncs->ResyncCar] Resent car info to client!");
 	}
 
@@ -67,7 +73,8 @@ public static class ServerResyncs
 
 	public static void ResyncTools(int fromClient)
 	{
-		foreach (var tool in ServerData.Instance.toolsPosition) DataSend.ToolsMovePacket(fromClient, tool.Key, tool.Value, false, true);
+		foreach (var tool in ServerData.Instance.toolsPosition)
+			DataSend.ToolsMovePacket(fromClient, tool.Key, tool.Value, false, true);
 	}
 
 	public static void ResyncPark(int fromClient)

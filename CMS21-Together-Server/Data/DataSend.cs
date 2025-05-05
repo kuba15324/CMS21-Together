@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Server.Shared;
 using Server.Shared.Data;
@@ -126,7 +127,7 @@ public static class DataSend
 				SendData(fromClient, packet);
 		}
 
-		//MelonLogger.Msg("[ServerSend->PartScriptPacket] Sent BodyPart.");
+		Console.WriteLine("[ServerSend->PartScriptPacket] Sent BodyPart.");
 	}
 
 	public static void PartScriptPacket(int fromClient, ModPartScript partScript, int carLoaderID, bool resync = false)
@@ -253,6 +254,7 @@ public static class DataSend
 				SendDataToAll(fromClient, packet);
 			else
 				SendData(fromClient, packet);
+			Console.WriteLine("Sent ToolMovePacket!");
 		}
 	}
 
