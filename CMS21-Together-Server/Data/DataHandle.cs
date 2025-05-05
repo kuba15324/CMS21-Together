@@ -45,13 +45,6 @@ public static class DataHandle
 		Console.WriteLine($"[ServerHandle->ConnectValidationPacket] {username} connected successfully.");
 		ServerData.Instance.connectedClients[fromClient] = new UserData(username, fromClient, playerID);
 		DataSend.StartPacket(fromClient, ConfigManager.GetGamemode(), new Dictionary<int, ModNewCarData>());
-		/*if (SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.Any(s => s.id == playerID))
-			ServerSend.PlayerSpawnPacket(clientIdCheck, SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.First(s => s.id == playerID));
-		else
-		{
-			SavesManager.ModSaves[SavesManager.currentSaveIndex].playerInfos.Add(new PlayerInfo(playerID,Vector3.zero, Quaternion.identity, 0,1, 0));
-			SavesManager.SaveModSave(SavesManager.currentSaveIndex);
-		}*/
 	}
 
 	public static void DisconnectPacket(int fromclient, Packet packet)
@@ -494,6 +487,9 @@ public static class DataHandle
 
 		switch (resyncType)
 		{
+			case PacketTypes.resync:
+				ServerResyncs.ResyncAll(fromClient);
+				break;
 			case PacketTypes.loadCar:
 				var carLoaderID = packet.ReadInt();
 				ServerResyncs.ResyncCar(fromClient, carLoaderID);

@@ -1,4 +1,5 @@
 ﻿using System;
+using Server.Shared.Data.Vanilla.Cars;
 
 namespace Server.Data;
 
@@ -77,5 +78,17 @@ public static class ServerResyncs
 	public static void ResyncUpgrade(int fromClient)
 	{
 		foreach (var upgrade in ServerData.Instance.garageUpgrades) DataSend.GarageUpgradePacket(fromClient, upgrade.Value, true);
+	}
+
+	public static void ResyncAll(int fromClient)
+	{
+		foreach (ModCarInfo carData in ServerData.Instance.CarPartInfo.Values)
+			ResyncCar(fromClient, carData.carLoaderID);
+		ResyncEngineStand(fromClient, false);
+		ResyncEngineStand(fromClient, true);
+		ResyncTools(fromClient);
+		ResyncUpgrade(fromClient);
+		
+		Console.WriteLine($"Sent Full Resync for {fromClient}.");
 	}
 }
