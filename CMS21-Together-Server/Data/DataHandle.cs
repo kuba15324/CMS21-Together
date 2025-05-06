@@ -44,6 +44,8 @@ public static class DataHandle
 
 		Console.WriteLine($"[ServerHandle->ConnectValidationPacket] {username} connected successfully.");
 		ServerData.Instance.connectedClients[fromClient] = new UserData(username, fromClient, playerID);
+		
+		DataSend.UserDataPacket(ServerData.Instance.connectedClients[fromClient]);
 		DataSend.StartPacket(fromClient, ConfigManager.GetGamemode(), new Dictionary<int, ModNewCarData>());
 	}
 

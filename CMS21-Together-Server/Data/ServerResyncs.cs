@@ -1,4 +1,5 @@
 ﻿using System;
+using Server.Shared.Data.Vanilla;
 using Server.Shared.Data.Vanilla.Cars;
 
 namespace Server.Data;
@@ -95,7 +96,10 @@ public static class ServerResyncs
 		ResyncEngineStand(fromClient, true);
 		ResyncTools(fromClient);
 		ResyncUpgrade(fromClient);
+		DataSend.StatPacket(fromClient, ServerData.Instance.money, ModStats.money, true);
+		DataSend.StatPacket(fromClient, ServerData.Instance.scrap, ModStats.scrap, true);
 		
+		//DataSend.PlayerSpawnPacket(fromClient);
 		Console.WriteLine($"Sent Full Resync for {fromClient}.");
 	}
 }
