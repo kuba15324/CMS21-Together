@@ -494,12 +494,11 @@ public static class ServerHandle
 	public static void EngineStandSetGroupPacket(int fromClient, Packet packet)
 	{
 		ModGroupItem engineGroup = packet.Read<ModGroupItem>();
-		Vector3Serializable position = packet.Read<Vector3Serializable>();
 		bool alt = packet.Read<bool>();
 
 		MelonLogger.Msg("SV: received new engine");
-		ServerData.Instance.SetEngineOnStand(engineGroup, position, alt);
-		ServerSend.EngineStandSetGroupPacket(fromClient, engineGroup, position, alt);
+		ServerData.Instance.SetEngineOnStand(engineGroup, alt);
+		ServerSend.EngineStandSetGroupPacket(fromClient, engineGroup, alt);
 	}
 	
 	

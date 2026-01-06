@@ -355,10 +355,9 @@ public static class ClientHandle
 	public static void EngineSetGroupPacket(Packet packet)
 	{
 		ModGroupItem engineGroup = packet.Read<ModGroupItem>();
-		Vector3Serializable position = packet.Read<Vector3Serializable>();
 		bool alt = packet.Read<bool>();
 		
-		MelonCoroutines.Start(EngineStand.TakeOnEngineFromStand(engineGroup, position, alt));
+		MelonCoroutines.Start(EngineStand.TakeOnEngineFromStand(engineGroup, alt));
 	}
 	public static void EngineTakeOffPacket(Packet packet)
 	{

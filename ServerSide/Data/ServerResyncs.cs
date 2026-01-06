@@ -61,7 +61,7 @@ public static class ServerResyncs
 		{
 			if (ServerData.Instance.engineStand2 != null && ServerData.Instance.engineStand2.engineGroupItem != null)
 			{
-				ServerSend.EngineStandSetGroupPacket(fromClient, ServerData.Instance.engineStand2.engineGroupItem,  ServerData.Instance.engineStand2.position, true, true);
+				ServerSend.EngineStandSetGroupPacket(fromClient, ServerData.Instance.engineStand2.engineGroupItem,  true, true);
 				foreach (KeyValuePair<int,ModPartScript> part in ServerData.Instance.engineStand2.parts)
 				{
 					ServerSend.PartScriptPacket(fromClient, part.Value, -2, true);
@@ -74,7 +74,7 @@ public static class ServerResyncs
 		{
 			if (ServerData.Instance.engineStand != null && ServerData.Instance.engineStand.engineGroupItem != null)
 			{
-				ServerSend.EngineStandSetGroupPacket(fromClient, ServerData.Instance.engineStand.engineGroupItem, ServerData.Instance.engineStand.position, false, true);
+				ServerSend.EngineStandSetGroupPacket(fromClient, ServerData.Instance.engineStand.engineGroupItem, false, true);
 				foreach (KeyValuePair<int, ModPartScript> part in ServerData.Instance.engineStand.parts)
 				{
 					ServerSend.PartScriptPacket(fromClient, part.Value, -1, true);

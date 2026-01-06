@@ -363,12 +363,11 @@ public class ClientSend
 		}
 	}
 
-	public static void EngineStandSetGroupPacket(ModGroupItem engineGroupItem, Vector3Serializable position, bool useAlt)
+	public static void EngineStandSetGroupPacket(ModGroupItem engineGroupItem, bool useAlt)
 	{
 		using (var packet = new Packet((int)PacketTypes.engineStandSetGroup))
 		{
 			packet.Write(engineGroupItem);
-			packet.Write(position);
 			packet.Write(useAlt);
 			
 			SendData(packet);

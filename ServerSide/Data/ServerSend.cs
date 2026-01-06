@@ -415,12 +415,11 @@ public static class ServerSend
 		}
 	}
 
-	public static void EngineStandSetGroupPacket(int fromClient, ModGroupItem engineGroup, Vector3Serializable position, bool useAlt, bool resync=false)
+	public static void EngineStandSetGroupPacket(int fromClient, ModGroupItem engineGroup, bool useAlt, bool resync=false)
 	{
 		using (Packet _packet = new Packet((int)PacketTypes.engineStandSetGroup))
 		{
 			_packet.Write(engineGroup);
-			_packet.Write(position);
 			_packet.Write(useAlt);
 
 			if (!resync)

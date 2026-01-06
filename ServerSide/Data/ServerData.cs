@@ -223,19 +223,17 @@ public class ServerData
 		//MelonLogger.Msg("Not implemented..."); TODO: Implement this
 	}
 
-	public void SetEngineOnStand(ModGroupItem engineGroup, Vector3Serializable position, bool alt)
+	public void SetEngineOnStand(ModGroupItem engineGroup, bool alt)
 	{
 		if (!alt)
 		{
 			engineStand = new ModEngineStand(null);
 			engineStand.engineGroupItem = engineGroup;
-			engineStand.position = position;
 		}
 		else
 		{
 			engineStand2 = new ModEngineStand(null);
 			engineStand2.engineGroupItem = engineGroup;
-			engineStand2.position = position;
 		}
 	}
 
