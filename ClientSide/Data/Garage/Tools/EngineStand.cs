@@ -56,7 +56,7 @@ public static class EngineStand
 	{
 		if(!Client.Instance.isConnected || !listen) { listen = true; return true;}
 		
-		if (useAlt)
+		if (__instance.gameObject.name == "Engine_stand_2")
 		{
 			listen = false;
 			GameData.Instance.engineStandLogic2.IncreaseEngineStandAngle(val);
@@ -65,7 +65,6 @@ public static class EngineStand
 		}
 		ClientSend.EngineStandAnglePacket(val, __instance.gameObject.name == "Engine_stand_2");
 		return true;
-
 	}
 	
 	[HarmonyPatch(typeof(PieMenuController), "_GetOnClick_b__72_35")]
@@ -81,6 +80,7 @@ public static class EngineStand
 			ClientSend.TakeOffEnginePacket(useAlt);
 			return false;
 		}
+		ClientSend.TakeOffEnginePacket(useAlt);
 		return true;
 	}
 	

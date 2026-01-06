@@ -369,7 +369,7 @@ public static class ClientHandle
 	
 	public static void EngineStandAnglePacket(Packet packet)
 	{
-		float angle = packet.ReadInt();
+		float angle = packet.Read<float>();
 		bool alt = packet.Read<bool>();
 		
 		MelonCoroutines.Start(EngineStand.IncreaseEngineStandAngle(angle, alt));
