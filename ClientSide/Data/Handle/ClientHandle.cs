@@ -70,12 +70,13 @@ public static class ClientHandle
 	public static void StartPacket(Packet packet)
 	{
 		var gamemode = packet.Read<Gamemode>();
+		var unlockedParkingLevels = packet.ReadInt();
 		var parkCars = packet.Read<Dictionary<int, ModNewCarData>>();
 
 		var data = new ModSaveData();
 		data.selectedGamemode = gamemode;
 
-		SavesManager.LoadSave(data, parkCars,true);
+		SavesManager.LoadSave(data, unlockedParkingLevels, parkCars, true);
 	}
 	
 	public static void SpawnPacket(Packet packet)

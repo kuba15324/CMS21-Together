@@ -112,7 +112,7 @@ public static class SavesManager
 	}
 
 
-	public static void LoadSave(ModSaveData saveData, Dictionary<int, ModNewCarData> carOnPark=null, bool clientSave = false)
+	public static void LoadSave(ModSaveData saveData, int unlockedParkingLevels=1, Dictionary<int, ModNewCarData> carOnPark=null, bool clientSave=false)
 	{
 		var gameManager = Singleton<GameManager>.Instance;
 		int index;
@@ -210,7 +210,11 @@ public static class SavesManager
 		currentSave = gameManager.ProfileManager.GetSelectedProfileData();
 
 		if (!clientSave) SaveModSave(index);
-		if (clientSave) StartGame(MainMod.MAX_SAVE_COUNT);
+		if (clientSave) 
+		{
+			StartGame(MainMod.MAX_SAVE_COUNT);
+			GlobalData.UnlockedParkingLevels = unlockedParkingLevels;
+		}
 	}
 
 	private static DifficultyLevel GetDifficultyFromGamemode(Gamemode saveDataSelectedGamemode)

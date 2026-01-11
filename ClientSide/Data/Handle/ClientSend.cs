@@ -490,13 +490,12 @@ public class ClientSend
 		}
 	}
 
-	public static void AddCarToParkPacket(ModNewCarData modNewCarData, int index)
+	public static void AddCarToParkPacket(int placeNo)
 	{
 		using (var packet = new Packet((int)PacketTypes.parkAdd))
 		{
 			MelonLogger.Msg("Add a car to parking");
-			packet.Write(modNewCarData);
-			packet.Write(index);
+			packet.Write(placeNo);
 			SendData(packet);
 		}
 	}

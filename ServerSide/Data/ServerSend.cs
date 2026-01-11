@@ -381,11 +381,12 @@ public static class ServerSend
 		}
 	}
 
-	public static void StartPacket(Gamemode gamemode, Dictionary<int, ModNewCarData> parkCars)
+	public static void StartPacket(Gamemode gamemode, int unlockedParkingLevels, Dictionary<int, ModNewCarData> parkCars)
 	{
 		using (var packet = new Packet((int)PacketTypes.start))
 		{
 			packet.Write(gamemode);
+			packet.Write(unlockedParkingLevels);
 			packet.Write(parkCars);
 			
 			SendDataToAll(1, packet);

@@ -272,7 +272,8 @@ public static class UIActions
 			}
 			i++;	
 		}
-		ServerSend.StartPacket(SavesManager.ModSaves[save_index].selectedGamemode, parksCars);
+		int unlockedParkingLevels = GlobalData.UnlockedParkingLevels;
+		ServerSend.StartPacket(SavesManager.ModSaves[save_index].selectedGamemode, unlockedParkingLevels, parksCars);
 		
 		SavesManager.ModSaves[save_index].alreadyLoaded = true;
 		if (SavesManager.ModSaves[save_index].additionnalStand != null)

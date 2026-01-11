@@ -193,7 +193,8 @@ public static class EngineStand
 			stand = ClientData.Instance.engineStand2;
 		else
 			stand = ClientData.Instance.engineStand;
-		
+
+		Singleton<GameManager>.Instance.Inventory.AddGroup(stand.reference.GetGroupOnEngineStand());
 		stand.reference.ClearEngineStand();
 		SoundManager.Get().PlaySFX("PartTakeOff");
 	}
